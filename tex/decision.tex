@@ -1,0 +1,165 @@
+\section{The finite search and the decision algorithm}\label{sec:decision}
+\subsection{Which height is bounded?}
+The distinction between the affine equation and its normalisation matters
+also in applying a height bound. In project~03 of~\cite{AAC}, the theorem
+\texttt{EffectiveMordellProof.row} has type
+\texttt{EffectiveMordell.JointStatement}. Its smooth-model condition
+concerns the function field over $\cQ$. The conclusion concerns the
+coordinates of a zero of the input polynomial. To compare with $\hg$,
+write $G$ for $f$ over $\Q$ in the order $X,Y$ and take the canonical
+embedding $i:\Q\hookrightarrow\cQ$. Use number-field degree one,
+$\delta=\deg_{\rm tot} f$ and $H=\log M$. The degree test is
+$\deg_{\rm tot}G\le\delta$. The scalar height is normalised by the
+number-field degree and agrees with $h$ over $\Q$. Each coefficient $n$
+has height $\log\max\{1,|n|\}\le H$, including zero. The discriminant
+term is $\log|1|=0$.
+
+Absolute irreducibility gives the required irreducibility of $i_*G$.
+In $L=\operatorname{Frac}(\cQ[X,Y]/(f))$ the images $u,v$ of $X,Y$
+generate $L$ over $\cQ$ and satisfy $f(u,v)=0$. If $f$ had $Y$-degree
+zero, absolute irreducibility would make it linear in $X$, of genus zero.
+Otherwise $(f)\cap\cQ[X]=0$ by additivity of $Y$-degree, so $u$ is
+transcendental. Base change the smooth projective model to $k=\cQ$.
+The resulting curve $C$ is smooth of relative dimension one, proper and
+geometrically integral, with $k(C)\simeq L$ over $k$. The differential
+space in the model condition is the intersection in $\Omega^1_{L/k}$ of
+the images of $\Omega^1_{\mathcal O_{C,p}/k}$ over all points $p$ of $C$.
+Indeed, the $k$-span of $a\,db$ for $a,b\in\mathcal O_{C,p}$ is exactly
+this local image, by the generators of the module of K\"ahler differentials.
+Since $\Omega^1_{C/k}$ is locally free, the intersection consists of
+rational differentials regular at every point, hence is
+$H^0(C,\Omega^1_{C/k})$. Its dimension is the genus by duality, and
+genus is unchanged by field extension \cite[Chs.~III--IV]{Hartshorne}.
+Thus $C,u,v$ witness the model condition. Applying the asserted bound at
+an arbitrary affine zero to indices $0,1$ gives~\eqref{eq:H}.
+In particular, this comparison
+requires no rational lift of a singular zero. The checks reported
+in~\cite{MIT} concern the upstream formal statements; we have not rebuilt
+those projects as part of our own Lean development.
+
+\begin{lem}\label{lem:box}
+Under $\hg$, one can list $Z(f)$ for every absolutely irreducible
+$f\in\Z[X,Y]$ of genus at least two, using only integer and rational
+arithmetic after computing the parameters in~\eqref{eq:constants}.
+\end{lem}
+\begin{proof}
+Put $T=3^{A+B}M^A$ and form the finite set
+\[
+ \mathcal B_T=\{a/b:a\in\Z,\ |a|\le T,\ 1\le b\le T,\ b\in\Z\}.
+\]
+For either coordinate $a/b$ of a zero, written in lowest terms with
+$b>0$, the bound gives
+\[
+ \max\{|a|,b\}\le\exp(A+B)M^A\le T.
+\]
+Thus it suffices to test $f(x,y)=0$ exactly on
+$\mathcal B_T\times\mathcal B_T$, reducing fractions and removing
+duplicates. No rounding of a real logarithm is involved.
+\end{proof}
+
+\begin{lem}\label{lem:lists}
+Assumption $\amord$ is equivalent to the existence of a uniform algorithm
+listing $Z(f)$ for absolutely irreducible integral plane equations of genus
+at least two. In particular, $\hg$ implies $\amord$.
+\end{lem}
+\begin{proof}
+From a projective list, Lemma~\ref{lem:geometry} gives the affine list as
+$S(\Q)\sqcup\nu(C(\Q)\setminus E(\Q))$. One must add $S(\Q)$ even if it
+has no rational inverse image.
+
+Conversely, let $C$ be given as in $\amord$. Enumerate triples by total encoding length: an absolutely
+irreducible integral plane equation and two candidate inverse rational
+maps between its curve and $C$. Check that the maps and both composites
+are defined at the generic points and that the composites are identities
+there, by polynomial arithmetic in the function fields. Such a pair exists: for a
+nonconstant $x\in\Q(C)$ the extension of $\Q(x)$ is finite separable,
+so a primitive element $y$ gives $\Q(C)=\Q(x,y)$. The resulting plane
+curve is geometrically integral because it is birational to $C$.
+Write $u:C\dashrightarrow V(f)$ and $v:V(f)\dashrightarrow C$ for the
+maps, with explicit dense domains $U$ and $V$. They give inverse
+isomorphisms between $U\cap u^{-1}(V)$ and $V\cap v^{-1}(U)$: the
+composites are identities wherever defined, by separatedness. These
+opens are given by explicit nonvanishing tests. Transport the points in the affine list on this
+open to $C$ and add the rational points of its finite complement on $C$
+by elimination. This gives the required projective list. Now apply
+Lemma~\ref{lem:box} for the last assertion.
+\end{proof}
+
+\subsection{Assembling the components}
+\restate{thm:main}{\maintheorem}
+\begin{proof}
+If $F=0$, return ``infinite''; if $F$ is a nonzero constant, return the
+empty list. Otherwise factor over $\Q$ and keep one primitive integral
+representative of each distinct nonconstant irreducible factor. The zero
+set is their union since $\Q$ is a field. Start with an empty list.
+
+For each factor $f$, append its rational affine singular points. By
+Lemma~\ref{lem:geometry} this completes the factor if it is geometrically
+reducible. Otherwise compute the genus of the smooth projective model
+$C$ and the finite set to be omitted on $C$. Proceed as follows.
+\begin{enumerate}
+\item In genus zero, test the conic of Section~\ref{sec:geometry}. If it
+has a rational point, return ``infinite''. Otherwise there are no smooth
+affine points to append.
+\item In genus one, apply Proposition~\ref{prop:genusone} using $\rk$.
+If infinitely many points remain, return ``infinite''. Otherwise map the
+remaining finite list to the affine plane and append it.
+\item In genus at least two, use $\amord$ to list $C(\Q)$, delete
+$E(\Q)$ and append the affine images. Alternatively, under $\hg$ use
+Lemma~\ref{lem:box} directly, recomputing $\delta$ and $M$ for the
+integral factor $f$, not for $F$. This may repeat singular points.
+\end{enumerate}
+If no factor gave an infinite set, remove duplicate pairs from the list
+and test whether it is empty. Each appended point is a zero of $F$.
+Every zero belongs to some factor, and either lies among its singular
+points or is accounted for in the corresponding genus case. This also
+handles intersections of distinct components: a point smooth on a factor
+is processed on that factor even if it is singular on the union. A finite
+union is infinite exactly when some member is infinite. All subroutines
+halt under the indicated hypotheses and the list of factors is finite,
+which proves both termination and correctness.
+\end{proof}
+
+\begin{cor}\label{cor:bsd}
+Assume $\amord$ or $\hg$. Either the Birch--Swinnerton-Dyer rank equality for every
+elliptic curve over $\Q$, or the condition
+\[
+ (\forall E/\Q\text{ elliptic})(\exists p\text{ prime})\quad
+ |\Sha(E/\Q)[p^\infty]|<\infty,
+\]
+suffices for the classification and complete finite output of
+Theorem~\ref{thm:main}. In particular the conclusion holds under $\hg$
+and strong Birch--Swinnerton-Dyer, including finiteness of $\Sha$.
+\end{cor}
+\begin{proof}
+Apply Proposition~\ref{prop:rank} and Theorem~\ref{thm:main}. In particular,
+taking Theorem~1.1 of~\cite{OAIrank} as input supplies precisely the rank
+equality of Proposition~\ref{prop:rank}(2); no finiteness assertion is
+needed on this route. Independently, a finite group has finite $p$-primary
+parts for every prime $p$.
+\end{proof}
+
+\begin{cor}\label{cor:es}
+Assume the Birch--Swinnerton-Dyer rank equality over $\Q$ and
+the general effective Shafarevich conjecture \textup{(ES)} of
+\cite[\S1.1]{vK}. Then the conclusion of Theorem~\ref{thm:main} holds.
+\end{cor}
+\begin{proof}
+Here \textup{(ES)} asks for an effectively computable upper bound,
+in terms of the dimension and the finite set of primes of allowed bad
+reduction, for the stable Faltings height of every such abelian variety
+over $\Q$. Under this conjecture, von K\"anel~\cite[Proposition~6.1]{vK}
+gives an algorithm computing all rational points of any smooth projective
+geometrically connected curve over $\Q$ of genus at least two. This
+supplies $\amord$; apply Corollary~\ref{cor:bsd}.
+The theorem for abelian varieties of $\mathrm{GL}_2$-type in that paper
+is not the general conjecture. We do not assume the Jacobians of our
+higher-genus components have this type.
+\end{proof}
+
+For example, $(X^2+Y^2)(Y^2-X^5+1)=0$ has an isolated rational zero
+from its first factor. The second factor has genus two: the double cover
+of the $X$-line branches at the five simple roots of $X^5-1$ and at
+infinity, so Riemann--Hurwitz gives $2g-2=-4+6$. Under $\hg$ its finite search uses
+$\delta=5$ and $M=1$. Even this small input shows why the bound proves
+termination rather than practical efficiency.

@@ -1,0 +1,110 @@
+\section*{Scope of the Lean development}
+The accompanying Lean~4 files check parts of the argument over the
+rationals. They verify the passage from a logarithmic height bound to a
+finite search, transfer of complete lists between models, assembly of
+certified branches, the numerical stopping rules for ranks, and the test by representative fibres
+under its equivariance and coverage hypotheses. They also check the
+rational point calculations in Example~\ref{ex:quartic} and the
+substitution and product argument in Theorem~\ref{thm:query} given the
+component data. For Theorem~\ref{thm:linear} they check degree accounting
+given the individual models, not the geometric construction in
+Lemma~\ref{lem:fixed}. The files do not construct normalisations, Jacobians or
+Selmer groups from plane equations, and they do not import an upstream
+proof of $\hg$ or prove $\rk$. The full decision theorem is a mathematical
+argument, not an end-to-end machine-checked algorithm.
+
+\section*{Acknowledgements}
+The author thanks GFRIEND for the encouragement their music provided
+throughout this work.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}\small
+\bibitem{AAC} L.~Alp\"oge, Anonymous and Claude,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/03-effective-mordell-skolem-ridout/src/Statements/EffectiveMordellProved.lean#L23}{\emph{EffectiveMordell}},
+project~03 in A.~V.~Sutherland's readable edition, December 2026,
+revision \texttt{91ea0fd91b5f}, \texttt{EffectiveMordellProof.row}; see also
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/03-effective-mordell-skolem-ridout/src/Statements/EffectiveMordell.lean#L109-L119}{\texttt{HasModel} and \texttt{JointStatement}}.
+\bibitem{BCDT} C.~Breuil, B.~Conrad, F.~Diamond and R.~Taylor,
+\href{https://doi.org/10.1090/S0894-0347-01-00370-8}{On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises},
+\emph{J. Amer. Math. Soc.} \textbf{14} (2001), 843--939.
+\bibitem{CD} P.~Cassou-Nogu\`es and D.~Daigle,
+\href{https://doi.org/10.2140/pjm.2014.272.353}{Compositions of birational endomorphisms of the affine plane},
+\emph{Pacific J. Math.} \textbf{272} (2014), no.~2, 353--394.
+\bibitem{Fermat} K.~Conrad, \href{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/descent.pdf}{\emph{Proofs by descent}}, expository notes, \S3.
+\bibitem{Cremona} J.~E.~Cremona,
+\href{https://johncremona.github.io/book/}{\emph{Algorithms for Modular Elliptic Curves}}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{CFOSS} J.~E.~Cremona, T.~A.~Fisher, C.~O'Neil, D.~Simon and M.~Stoll,
+\href{https://doi.org/10.1090/S0025-5718-2014-02858-5}{Explicit $n$-descent on elliptic curves III. Algorithms},
+\emph{Math. Comp.} \textbf{84} (2015), no.~292, 895--922;
+\href{https://arxiv.org/abs/1107.3516v2}{arXiv:1107.3516v2} (2012).
+\bibitem{DrinfeldHIT} V.~Drinfeld,
+\href{https://doi.org/10.17323/1609-4514-2012-12-3-515-542}{On a conjecture of Deligne},
+\emph{Mosc. Math. J.} \textbf{12} (2012), no.~3, 515--542;
+\href{https://arxiv.org/abs/1007.4004v7}{arXiv:1007.4004v7} (2018), Appendix~A, Theorem~A.1.
+\bibitem{Faltings} G.~Faltings,
+\href{https://doi.org/10.1007/BF01388432}{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+\emph{Invent. Math.} \textbf{73} (1983), 349--366;
+\href{https://doi.org/10.1007/BF01388572}{erratum}, \textbf{75} (1984), 381.
+\bibitem{FS} T.~A.~Fisher and G.~F.~Sills,
+\href{https://doi.org/10.1090/S0025-5718-2012-02587-7}{Local solubility and height bounds for coverings of elliptic curves},
+\emph{Math. Comp.} \textbf{81} (2012), no.~279, 1635--1662;
+\href{https://arxiv.org/abs/1103.4944v1}{arXiv:1103.4944v1} (2011).
+\bibitem{Ganz} D.~Ganz, The decidability frontier of Diophantine problems:
+few unknowns, fields, function rings, incidence geometry, varieties,
+manifolds and semirings, \href{https://hexagonmath.org/pdf/2612.00860v1}{Hexagon preprint 2612.00860v1},
+9 December 2026.
+\bibitem{Hartshorne} R.~Hartshorne,
+\href{https://doi.org/10.1007/978-1-4757-3849-0}{\emph{Algebraic Geometry}},
+Graduate Texts in Mathematics, vol.~52, Springer, New York, 1977.
+\bibitem{Jav} A.~Javanpeykar,
+\href{https://doi.org/10.1093/qmath/haw043}{Effectively computing integral points on the moduli of smooth quartic curves},
+\emph{Q. J. Math.} \textbf{68} (2017), no.~2, 345--358;
+\href{https://arxiv.org/abs/1604.05043v2}{arXiv:1604.05043v2} (2016), Conjecture~6.1.
+\bibitem{KimSearch} M.~Kim,
+\href{https://doi.org/10.1007/s00153-002-0163-x}{Relating decision and search algorithms for rational points on curves of higher genus},
+\emph{Arch. Math. Logic} \textbf{42} (2003), no.~6, 563--568;
+\href{https://arxiv.org/abs/math/0201182v1}{arXiv:math/0201182v1} (2002).
+\bibitem{Kim} M.~Kim,
+\href{https://www.asiapacific-mathnews.com/03/0302/0016_0020.pdf}{On relative computability for curves},
+\emph{Asia Pacific Mathematics Newsletter} \textbf{3} (2013), no.~2, 16--20, Theorem~4 on p.~18;
+\href{https://arxiv.org/abs/math/0502224v1}{arXiv:math/0502224v1} (2005), Theorem~0.4.
+\bibitem{Mazur} B.~Mazur, \href{https://doi.org/10.1007/BF02684339}{Modular curves and the Eisenstein ideal},
+\emph{Publ. Math. IH\'ES} \textbf{47} (1977), 33--186.
+\bibitem{Molenda} K.~Molenda, A.~Peszek, M.~Sporysz and A.~Tyszka,
+\href{https://doi.org/10.15439/2017F42}{Is there a computable upper bound on the heights of rational solutions of a Diophantine equation with a finite number of solutions?}
+\emph{Ann. Comput. Sci. Inf. Syst.} \textbf{11} (2017), 249--258;
+\href{https://annals-csis.org/Volume_11/drp/pdf/42.pdf}{proceedings PDF}.
+\bibitem{OAIrank} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$}},
+OpenAI Math Release preprint, 19 December 2026, revision \texttt{25d68c071b48}.
+\bibitem{Poonen} B.~Poonen,
+\href{https://math.mit.edu/~poonen/papers/millennial.pdf}{Computing rational points on curves},
+in \emph{Number Theory for the Millennium III}, M.~A.~Bennett et al.\ (eds.),
+A.~K.~Peters, Natick, MA, 2002, 149--172.
+\bibitem{PoonenMW} B.~Poonen,
+\href{https://math.mit.edu/~poonen/f01/weakmw.pdf}{\emph{The Selmer group, the Shafarevich--Tate group, and the weak Mordell--Weil theorem}},
+lecture notes, 20 February 2002.
+\bibitem{PoonenBM} B.~Poonen,
+\href{https://doi.org/10.1080/10586458.2006.10128974}{Heuristics for the Brauer--Manin obstruction for curves},
+\emph{Exp. Math.} \textbf{15} (2006), no.~4, 415--420;
+\href{https://math.mit.edu/~poonen/papers/heuristic.pdf}{author's version}.
+\bibitem{Serre} J.-P.~Serre,
+\href{https://doi.org/10.1007/978-1-4684-9884-4}{\emph{A Course in Arithmetic}},
+Graduate Texts in Mathematics, vol.~7, Springer, New York, 1973.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/02NW}{Tag 02NW} and
+\href{https://stacks.math.columbia.edu/tag/07S7}{Tag 07S7}.
+\bibitem{Stoll} M.~Stoll,
+\href{https://doi.org/10.5802/jtnb.760}{Rational points on curves},
+\emph{J. Th\'eor. Nombres Bordeaux} \textbf{23} (2011), no.~1, 257--277.
+\bibitem{MIT} A.~V.~Sutherland,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{\emph{Verification of the Alp\"oge--Anonymous--Claude Lean proofs}},
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html#EffectiveMordellProved}{project~03, \texttt{EffectiveMordellProved}},
+report updated 16 December 2026.
+\bibitem{vK} R.\ von K\"anel,
+\href{https://doi.org/10.1017/fms.2021.29}{The effective Shafarevich conjecture for abelian varieties of $\mathrm{GL}_2$-type},
+\emph{Forum Math. Sigma} \textbf{9} (2021), e39.
+\bibitem{Wiles} A.~Wiles, The Birch and Swinnerton-Dyer conjecture,
+in \href{https://www.claymath.org/wp-content/uploads/2022/02/MPPc.pdf}{\emph{The Millennium Prize Problems}}, J.~Carlson, A.~Jaffe and A.~Wiles (eds.),
+Clay Mathematics Institute and American Mathematical Society, 2006, 31--41.
+\end{thebibliography}

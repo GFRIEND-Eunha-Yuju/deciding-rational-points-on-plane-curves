@@ -1,0 +1,120 @@
+\section{Two questions about an affine equation}\label{sec:intro}
+A search through rational pairs always finds a zero if one exists. What
+would let us stop the search when no zero exists? Even when the set of
+zeros is known to be finite, the same question arises after each new point
+has been found. For a plane curve there is a useful distinction: only
+components of genus zero and one can contribute infinitely many points.
+This gives two different uses of the division by genus.
+
+For a polynomial $F\in\Z[X,Y]$ write
+\[
+ Z(F)=\{(x,y)\in\Q^2:F(x,y)=0\},\qquad
+ \Sol(F)\!: Z(F)\ne\varnothing,\qquad
+ \Infq(F)\!: |Z(F)|=\infty.
+\]
+We use the same notation for rational coefficients. The problem
+$\mathrm{H10}(\Q,2)$ asks for an algorithm deciding $\Sol(F)$ on every
+input. To \emph{classify} $Z(F)$ is to distinguish the three cases
+empty, finite nonempty and infinite. A finite list will mean a list of
+reduced rational pairs without repetitions. Throughout, an algorithm is
+required to halt on every input in its domain; we impose no time bound.
+
+\subsection{Arithmetic inputs and results}
+For $a/b\in\Q$ in lowest terms with $b>0$, put
+$h(a/b)=\log\max\{|a|,b\}$, with natural logarithms. The genus of an
+absolutely irreducible plane curve is the genus of its smooth projective
+model. For a nonconstant $f=\sum f_{ij}X^iY^j\in\Z[X,Y]$ put
+\begin{equation}\label{eq:constants}
+ \delta=\deg f,\qquad M=\max\{1,\max_{i,j}|f_{ij}|\},\qquad
+ A=(15\delta)^{2\cdot10^9},\quad B=(15\delta)^{4\cdot10^{16}}.
+\end{equation}
+We distinguish two ways of treating higher genus and a separate input
+for genus one.
+\begin{description}
+\item[$\amord$] A single algorithm takes projective equations for a smooth,
+geometrically integral curve $C/\Q$ of genus at least two and returns
+the entire finite list $C(\Q)$ in the given coordinates.
+\item[$\hg$] For absolutely irreducible $f$ of genus at least two and every
+$(x,y)\in Z(f)$ one has
+\begin{equation}\label{eq:H}
+ \max\{h(x),h(y)\}\le A(1+\log M)+B.
+\end{equation}
+\item[$\rk$] There is an algorithm which, given a Weierstrass equation
+for an elliptic curve $E/\Q$, returns $\rank E(\Q)$.
+\end{description}
+Here $\amord$ asks for an affirmative answer in genus at least two to
+Stoll's Problem~1, with the output specified in \cite[pp.~257--258]{Stoll}.
+This is a hypothesis, not a consequence of finiteness. It is also the case $K=L=\Q$ of Algorithmic Mordell in
+\cite[Conjecture~6.1 of the preprint]{Jav}. The stronger quantitative input $\hg$ specifies a
+search box, but any computable upper bound for these heights suffices.
+Corollary~\ref{cor:es} gives a separate formulation using a conjecture on
+abelian varieties, without using the explicit bound~\eqref{eq:H}.
+
+\begin{thm}\label{thm:main}\maintheorem\end{thm}
+
+In particular, one may take the rank equality stated in
+\cite[Theorem~1.1, p.~1]{OAIrank} as the elliptic input. We show directly
+how it gives $\rk$ by certifying nonzero derivatives, without deciding
+exact vanishing. A separate descent argument uses only the finiteness,
+for each elliptic curve, of one primary part of its Tate--Shafarevich
+group. Thus strong Birch--Swinnerton-Dyer and effective Mordell suffice.
+
+The second result concerns the number and form of the questions one
+needs to ask an existence oracle. We use $\binom{n}{2}=0$ for $n=0,1$.
+\begin{thm}\label{thm:query}\querytheorem\end{thm}
+The transformed equation thus has either no rational point or infinitely
+many. No existence query is made to construct it. The difficult case is
+a genus-one curve without a specified rational point: before asking the
+question we must remove every rational point it could have in the finite
+case, without exhausting the points in the infinite case.
+
+A different construction keeps the degree linear. Rather than deleting
+whole fibres from the given plane model, we send a prescribed divisor
+to infinity on a new one. We must also prevent projection from creating
+rational singularities with no rational preimage.
+\begin{thm}\label{thm:linear}\lineartheorem\end{thm}
+The bound is on degree alone, not on coefficient size or running time.
+With either $\amord$ or $\hg$, but without $\rk$, we also obtain the
+reverse reduction with no degree increase on nonconstant inputs and recover the
+complete list in the finite case from a single existence answer.
+
+\subsection{Relation to earlier work}
+Poonen~\cite[\S1, n.~1, and \S4]{Poonen} distinguishes deciding
+finiteness from listing a finite set of points and describes the
+reduction to smooth projective curves. For the solubility of torsors
+under an abelian variety with finite Tate--Shafarevich group, see
+\cite[proof of Theorem~5.2, fact~(ii)]{PoonenBM}.
+Ganz~\cite[Theorem~3.3]{Ganz} gives a Turing equivalence between rank
+computation and genus-one solubility, including a variant with local
+conditions and finitely many excluded rational points. The two
+sufficient conditions for computing ranks used here are stated in
+\cite[Theorem~3.5(a)]{Ganz}. Our first theorem
+assembles these ingredients for arbitrary affine equations. The proof
+counts cosets without constructing a saturated Mordell--Weil basis and
+makes the finite search on each higher-genus component explicit.
+
+Section~\ref{sec:decision} compares $\hg$ with the smooth-model statement
+of the Alp\"oge--Anonymous--Claude project~\cite{AAC,MIT}. This explicit
+application is separate from the proof under $\amord$. The classical rank
+and finiteness conjectures are recorded in \cite[p.~32]{Wiles}. We need
+neither the leading coefficient formula nor an implication from rank
+equality to finiteness. Our proof is conditional on its stated inputs;
+it does not verify the upstream proofs.
+
+In the higher-genus search algorithm of Kim~\cite[Theorem~2 and \S2
+of the preprint]{KimSearch}, finding a point leads to the removal of
+its entire vertical fibre. For genus one, Kim~\cite[Theorem~4, p.~18]{Kim}
+credits Lou van den Dries with a relative decision argument: ask for
+solubility, find a point if one exists, use it as the origin, remove the
+rational torsion points and ask again. Molenda,
+Peszek, Sporysz and Tyszka~\cite[Theorem~9]{Molenda} consider a single
+query under a computable bound on the size of a finite solution set,
+allowing additional variables. The polynomial modification we use is a
+translation composed with a familiar birational plane map
+\cite[\S3.9.3]{CD}. Our aim in Theorem~\ref{thm:query} is to keep two
+variables, dispense with an initial query for a base point and bound the
+degree of one output polynomial. For the linear bound in
+Theorem~\ref{thm:linear}, we adapt the use of a symmetric square and
+Hilbert irreducibility in~\cite[\S2]{KimSearch} to projections fixing one
+section. None of these results decides the rational
+existence problem with an unrestricted number of variables.

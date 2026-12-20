@@ -1,0 +1,141 @@
+\section{From plane equations to smooth curves}\label{sec:geometry}
+
+Normalisation preserves the smooth affine locus, but a rational singular
+point need not have a rational branch. We therefore record the singular
+points in the original coordinates before passing to a smooth model.
+
+\begin{lem}\label{lem:geometry}
+Let $f\in\Q[X,Y]$ be nonconstant and irreducible over $\Q$, let
+$A=V(f)\subset\A^2$, and let $S$ be its reduced singular locus.
+One can list $S(\Q)$ and decide whether $A$ is geometrically integral.
+If $A$ is geometrically reducible, then $A(\Q)=S(\Q)$.
+Otherwise one can compute the normalisation $\nu:C\to\overline A$ of
+its projective closure, the genus of the smooth projective curve $C$,
+and a finite reduced closed subset $E\subset C$ such that
+\[
+  C\setminus E\xrightarrow[\nu]{\ \sim\ } A\setminus S,
+  \qquad
+  A(\Q)=S(\Q)\sqcup\nu\bigl(C(\Q)\setminus E(\Q)\bigr).
+\]
+One can list $E(\Q)$. In genus zero one can also decide whether
+$(C\setminus E)(\Q)$ is empty or infinite, the only possibilities.
+\end{lem}
+
+\begin{proof}
+The equations $f=f_X=f_Y=0$ cut out a finite set: a nonzero partial
+derivative exists in characteristic zero and is coprime to $f$ by degree.
+For any zero-dimensional system over $\Q$, elimination gives a nonzero
+univariate polynomial in each coordinate. Factor these polynomials over
+$\Q$ and test the tuples of rational roots in the original equations.
+The unit ideal gives the empty list. The same procedure on standard
+affine charts handles finite projective schemes. To compute the reduced
+structure, adjoin the squarefree part of each eliminant. A power of
+each added polynomial belongs to the original ideal, so the support
+is unchanged. Over $\cQ$ the resulting algebra is a quotient of a
+finite product of fields and is therefore reduced. To compute length
+instead, keep the original ideal: choose a rational hyperplane avoiding
+the finite geometric support by enumeration and the unit ideal test.
+In its affine complement count the standard monomials of the ideal.
+
+To test geometric reducibility, put $d=\deg f$. For each $1\le e<d$,
+equate coefficients in $f=gh$ for unknown polynomials $g,h$
+of degrees at most $e,d-e$, respectively. The degrees are forced by $d$.
+By the Nullstellensatz a factorisation over $\cQ$ exists precisely when
+one of the resulting ideals over $\Q$ is proper, a Gr\"obner basis test.
+No geometric factors need be computed. Indeed, after normalising leading
+coefficients, the distinct geometric factors form one Galois orbit:
+the product over any orbit descends to $\Q$ and divides $f$ up to a scalar.
+They occur without repetition since $\Q$ is perfect. A rational point on
+one component therefore lies on all of them. If there are at least two,
+the product rule makes both partial derivatives vanish there.
+
+Suppose now that $A$ is geometrically integral. We give a terminating
+search for the smooth model to make the effectivity assertion explicit.
+Enumerate tuples of homogeneous polynomials over $\Q$ of a common degree,
+of arbitrary length, not all vanishing identically on $\overline A$.
+Each tuple defines a rational map $\overline A\dashrightarrow\PP^n$.
+Compute the closure of its graph in $\overline A\times\PP^n$ by
+elimination on affine charts, saturating the incidence equations by the
+base ideal. More explicitly, on a product chart with incidence ideal
+$I$ and coordinate forms $P_i$, take $\bigcap_i(I:P_i^\infty)$: this
+is the closure from the union of their nonvanishing loci. Each saturation
+is computed by eliminating $z$ from $I+(1-zP_i)$. Test smoothness by the Jacobian criterion on every chart,
+checking emptiness of the singular locus over $\cQ$ by the unit ideal test.
+Stop at the first smooth graph closure $C$.
+
+Each closure is a geometrically integral projective curve birational to
+$\overline A$. Its projection is finite, being a nonconstant morphism of
+projective integral curves. Thus a smooth closure gives the normalisation.
+Conversely, the normalisation is finite over $\overline A$, hence projective,
+and is smooth since $\Q$ is perfect; see \cite[Chs.~I--II]{Hartshorne}.
+Embed it in projective space over $\Q$ and compose the embedding with the
+rational inverse of normalisation. Clearing denominators and homogenising
+gives a tuple in the enumeration. Its graph closure is the normalisation,
+since the projection paired with the embedding is a closed immersion.
+This proves termination. In a Segre embedding, compute the Hilbert
+polynomial of $C$ by a Gr\"obner basis. Its constant term is $1-g(C)$
+by Riemann--Roch \cite[Ch.~IV, \S1]{Hartshorne}.
+
+Let $L_\infty$ be the line at infinity and set
+$E=\bigl(\nu^{-1}(S\cup(\overline A\cap L_\infty))\bigr)_{\mathrm{red}}$.
+Since $f$ is homogenised to its own degree, $\overline A$ has no component at infinity.
+Thus $E$ is finite and its rational points can be listed as above.
+Normalisation is an isomorphism over the smooth locus. Hence the square
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+ C\setminus E \arrow[r,hook] \arrow[d,"\sim"'] & C \arrow[d,"\nu"] \\
+ A\setminus S \arrow[r,hook] & \overline A
+\end{tikzcd}
+\]
+is Cartesian, with left arrow the restriction of $\nu$. Taking rational
+points gives the asserted disjoint union.
+
+If $g(C)=0$, the anticanonical system embeds $C$ as a smooth plane conic:
+over $\cQ$ it is the complete system of degree two on $\PP^1$.
+To find such a conic, enumerate nonsingular ternary quadratic forms and
+pairs of rational maps over $\Q$ in opposite directions. Nonempty domains,
+the target equations and both inverse identities at the generic points
+are decidable by polynomial arithmetic. The embedding guarantees success,
+and birational maps between smooth projective curves extend to isomorphisms.
+Diagonalise the form as $aX^2+bY^2+cZ^2$ with nonzero integral coefficients.
+By the Hasse--Minkowski theorem it suffices to test solubility over
+$\mathbb R$ and over $\Q_p$ for $p\mid 2abc$: at every other prime
+the reduction is a smooth conic with a point over the residue field,
+which lifts by Hensel's lemma \cite[\S4.1]{Poonen}.
+At each place $v$ to be tested, the criterion is $(-ac,-bc)_v=1$;
+see \cite[Ch.~III, \S1, and Ch.~IV, \S\S2--3]{Serre}.
+A soluble conic has infinitely
+many rational points by projection from a rational point. Removing $E$
+leaves infinitely many.
+\end{proof}
+
+For the original input, $Z(0)=\Q^2$ and a nonzero constant has no zeros.
+Otherwise factor $F$ over $\Q$ and apply \cref{lem:geometry} to each distinct
+nonconstant factor, ignoring multiplicities. The answer is the union of
+the resulting sets. An intersection of two components may be smooth on
+both; in the finite case we simply remove duplicate rational pairs.
+
+\begin{ex}\label{ex:quartic}
+Consider the affine curves
+\[
+ U:\ xt^2=x^2+1,\qquad A:\ xv^2=(x+1)^2(x^2+1).
+\]
+On both curves $x$ is a unit. The substitution $y=xt$ identifies $U$
+with the elliptic curve $y^2=x^3+x$ minus its point at infinity and
+$(0,0)$. A rational point of $U$ would have $x=a/b>0$ in lowest terms,
+with $a,b>0$. Then $t^2=(a^2+b^2)/(ab)$ is in lowest terms, so both
+$a^2+b^2$ and $ab$ are squares. Coprimality gives $a=r^2$, $b=s^2$,
+contradicting Fermat's descent for $r^4+s^4=w^2$ in positive integers
+\cite[Thm.~3.1]{Fermat}. Thus $U(\Q)=\varnothing$ and the elliptic
+curve has exactly two rational points, hence rank zero.
+
+The curve $A$ is geometrically integral: $(x+1)^2(x+x^{-1})$ has a simple
+pole at zero, so it is not a square in $\cQ(x)$. The map $U\to A$ given by
+$v=(x+1)t$ is an isomorphism off $x=-1$ and is finite since $t^2=x+x^{-1}$.
+As $U$ is smooth, this is the affine normalisation. The unique point of $A$
+over $x=-1$ is the nonsplit node $P=(-1,0)$, with tangent cone
+$v^2+2(x+1)^2=0$. Its fibre is
+$\Spec(\Q[t]/(t^2+2))$, which has no rational point. Hence
+$A(\Q)=\{P\}$, entirely accounted for by the singular term in
+\cref{lem:geometry}.
+\end{ex}

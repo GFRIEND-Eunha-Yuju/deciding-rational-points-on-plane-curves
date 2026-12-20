@@ -1,0 +1,174 @@
+\section{A query of linear degree}\label{sec:linear}
+
+The substitution in Section~\ref{sec:query} keeps the original plane
+model outside the deleted fibres. To lower the degree we instead choose a
+new plane model. We prescribe which points of its normalisation go to
+infinity. The difficulty is to ensure that no new rational point appears
+at a singularity, as happened in Example~\ref{ex:quartic}.
+
+\restate{thm:linear}{\lineartheorem}
+
+\subsection{A prescribed divisor at infinity}
+\begin{lem}\label{lem:fixed}
+Let $C/\Q$ be a smooth projective geometrically integral curve of genus one,
+and let $A$ be an effective divisor over $\Q$ of degree $n\ge3$. One can
+compute a geometrically integral plane curve $Y$ of degree $n$ and a
+normalisation map $\psi:C\to Y$ with $\psi^*H=A$, where $H=(X_0=0)$.
+The curve $Y$ is smooth along $H$; its only singularities are ordinary
+nodes, none rational. In particular $\psi$ induces a bijection
+\[
+ (C\setminus\operatorname{Supp}A)(\Q)\longrightarrow (Y\setminus H)(\Q).
+\]
+\end{lem}
+\begin{proof}
+We use the symmetric-square idea of Kim~\cite[\S2, Lemma~1]{KimSearch},
+with one section fixed. Put $M=\mathcal O_C(A)$, let $s_0$ be the
+section with divisor $A$, and set $V=H^0(C,M)$. We seek a map
+$[s_0:u:v]$ with $(u,v)\in W=V\times V$. By Riemann--Roch $\dim V=n$.
+When $n=3$, extending $s_0$ to a basis gives a smooth plane cubic:
+restriction to every subscheme of length two is surjective, so the
+complete system separates points and tangent vectors.
+
+Suppose $n\ge4$. For the dimension counts we work over $\cQ$. Restriction of sections of $M$
+to any subscheme of length at most three is onto: after subtracting that
+subscheme the bundle has positive degree and hence vanishing first
+cohomology. At the finitely many points of $\operatorname{Supp}A$ we can
+therefore require that $u$ not vanish, that the values of $v/u$ be
+pairwise distinct and that $d(v/u)$ not vanish. Each condition is a
+nonempty open condition by restriction to one or two points, or to a
+doubled point. They hold simultaneously on a nonempty open of $W$.
+In particular there are no base points, and the differential is injective
+at these points even if $A$ has multiplicities.
+
+On $U=C\setminus\operatorname{Supp}A$ write $g=(u/s_0,v/s_0)$. Vanishing
+of its differential at a fixed point imposes two independent linear
+conditions on $W$. Coincidence of the images of three fixed distinct
+points imposes four. The points vary in dimensions one and three,
+respectively, so the closures of the two bad images in $W$ have dimension
+at most $2n-1$. Off them, the differential is injective everywhere and
+no fibre has more than two geometric points.
+
+Consider the space $S=(U^2\setminus\Delta)/\mathfrak S_2$ of unordered
+distinct pairs. It is a geometrically integral surface over $\Q$
+\cite[Tag 07S7]{Stacks}.
+The universal pair over $S$ is finite \'etale of degree two. The direct
+image of its structure sheaf modulo the constant subbundle is a line
+bundle $E$ with fibre $H^0(T,\mathcal O_T)/\langle 1\rangle$ at $T$.
+Restriction of $w/s_0$ defines a surjection
+$V\otimes\mathcal O_S\to E$ by separation of two points. If $K$ denotes
+its kernel, the incidence variety $I$ of pairs identified by $g$ is the
+total space of $K\oplus K$. Thus $I$ is geometrically integral and
+\[
+ \dim I=2+2(n-1)=\dim W.
+\]
+By the fibre dimension theorem there is a nonempty open on which the
+fibres of $I\to W$ are finite or empty. Intersect it now with all the
+previous good opens: no base points, separation on the boundary,
+injective differentials and no triple collisions. These conditions are
+Galois invariant, and we work over $\Q$ on this intersection and its
+subsequent shrinkings. For every geometric parameter there, $\psi$ is
+nonconstant since $\psi^*H=A$ has positive degree. It is finite onto its
+image. A map of degree greater than one would have infinitely many
+coincident pairs on $U$ in characteristic zero. Hence $\psi$ is
+birational and the image has degree $n$.
+
+If $I\to W$ were not dominant, a general map would separate all points
+and tangent vectors and hence embed $C$ as a smooth plane curve. This
+contradicts $\binom{n-1}{2}>1$. Shrinking the target to a nonempty open
+$W^\circ$ defined over $\Q$, we may thus make the entire inverse image
+finite \'etale over it: a generically finite morphism here is finite after
+shrinking the target, and the function field extension is separable
+\cite[Tag 02NW]{Stacks}. Indeed, after making the map finite, remove
+the closed image of the non-\'etale locus, which misses the generic point.
+At a coincidence, ordering the two points locally is \'etale. The
+relative tangent space of the incidence over $W$ is the kernel of
+\[
+ T_PU\oplus T_QU\longrightarrow \A^2,\qquad
+ (a,b)\longmapsto dg_P(a)-dg_Q(b).
+\]
+This kernel vanishes by \'etaleness. Thus the two branches meet
+transversely. A single branch with nonzero differential is smooth:
+a plane coordinate with nonzero linear term is a local parameter on its
+completed normalisation. Hence every singularity is an affine node.
+Each contributes one to the genus difference. Consequently the finite
+\'etale cover has degree
+\[
+ \binom{n-1}{2}-1=\frac{n(n-3)}{2}\ge2.
+\]
+
+The restricted source $I\times_W W^\circ$ is a nonempty open of the
+integral variety $I$, and the base is open in affine space over $\Q$.
+By Hilbert irreducibility~\cite[Appendix~A, Theorem~A.1]{DrinfeldHIT},
+there exists a rational parameter in $W^\circ$ at which the fibre is
+the spectrum of a field of that degree. In particular the fibre has no
+rational point. A rational node would define a Galois-stable unordered
+pair, even if the branches were conjugate. This is why ruling out only
+ordered rational pairs would not suffice. Every rational point of the
+image is now smooth, so it lifts uniquely to a rational point.
+
+\emph{Finding the model.} We do not require a height bound for Hilbert
+irreducibility or an algorithm for a basis of $V$. Enumerate pairs
+$a,b\in\Q(C)$ as fractions on an affine chart, and take the graph closure
+of $[1:a:b]$ as in Lemma~\ref{lem:geometry}. Its projection $p$ to $C$
+is an isomorphism since the map extends over the smooth curve; write $q$
+for its other projection. Test $q^{-1}H=p^{-1}A$ by equality of ideals
+on affine charts, \emph{without} taking radicals. This checks multiplicity
+as well as support. Require the reduced image to be a curve of degree $n$,
+by elimination and the Hilbert polynomial. The degree formula now makes
+$q$ birational onto the image. Reject singularities at infinity. For a reduced affine image equation
+$h=0$, reject the candidate if the system
+\[
+ h=h_X=h_Y=h_{XX}h_{YY}-h_{XY}^2=0
+\]
+has a geometric solution. This rejects both degenerate quadratic parts
+and points of multiplicity at least three, where the quadratic part is zero.
+Reject every rational singularity
+by the finite calculation of Lemma~\ref{lem:geometry}. The tests are
+effective, and the preceding construction supplies a pair that passes.
+\end{proof}
+
+\subsection{Applying the new model}
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+Handle constants as for $T$ and keep the same factors $f\in\mathcal I$.
+In genus zero decide solubility of the smooth model. Use the polynomial
+$X$ if it is soluble and $1$ otherwise. In genus one keep the \emph{whole}
+set $B_f\subset C(\Q)$ of Section~\ref{sec:query}, including any points
+over the original singularities or at infinity. Finiteness of $Z(f)$ is
+equivalent to finiteness of $C(\Q)$. If the latter is finite then
+$C(\Q)=B_f$: this is automatic if it is empty, and otherwise a rational
+point identifies $C(\Q)$ with the finite group $J(\Q)$.
+
+If $B_f=\varnothing$, use $A=D_f$, the degree-$d_f$ line section used to
+define $\phi_{D_f}$. Otherwise let $A$ be the sum of the points of $B_f$,
+adding copies of any one of them if necessary to reach degree three.
+In both cases $C(\Q)\setminus\operatorname{Supp} A$ is empty when $Z(f)$
+is finite and infinite when $Z(f)$ is infinite. Use an affine equation
+of the model in Lemma~\ref{lem:fixed}. Its degree is $d_f$ if $B_f=\varnothing$
+and $\max\{3,\#B_f\}\le16$ if $B_f\ne\varnothing$. Since a plane model of
+genus one has $d_f\ge3$, each polynomial used has degree at most
+$16d_f/3$. Multiply them and clear denominators, using $1$ for the empty
+product. The union of the resulting zero sets proves both equivalences,
+and summing the component bounds proves the degree assertion.
+\end{proof}
+
+\begin{cor}\label{cor:reverse}
+Under either $\amord$ or $\hg$, the predicates $\Sol$ and $\Infq$ are
+many-one equivalent. For nonconstant inputs of degree $D$, the output
+degree is at most $16D/3$ from $\Infq$ to $\Sol$ and $D$ in reverse.
+\end{cor}
+\begin{proof}
+For the reverse direction compute a finite set $A(F)\subseteq Z(F)$ by
+merging the $A_f$ of Section~\ref{sec:query} with the complete lists on
+discarded components, as in Corollary~\ref{cor:oneclass}. This requires
+no oracle. It gives equality if $Z(F)$ is finite. For $F=0$ take
+$A(F)=\{(0,0)\}$, and for a nonzero constant take the empty set. Output
+$X$ if $A(F)\ne\varnothing$ and $F$ otherwise. In the first case a
+zero of $F$ is known and the line has infinitely many points. In the
+second case $Z(F)$ is empty or infinite. Thus the output has infinitely
+many zeros exactly when $F$ has a zero. For a nonconstant input the
+degree does not increase. The forward direction is Theorem~\ref{thm:linear}.
+\end{proof}
+
+In Corollary~\ref{cor:oneclass} the query may likewise be replaced by
+$L(F)$. The lists used for a negative reply still refer to the original
+coordinates, not to the new plane models.

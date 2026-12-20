@@ -1,0 +1,129 @@
+\section{Infinitude in one query}\label{sec:query}
+
+On each component that can have infinitely many rational points, we first
+compute a finite set containing all its rational points if there are only
+finitely many.  We can then delete whole vertical fibres through this set.
+The freedom to delete a few more points lets us keep the equation in two
+variables.
+
+\restate{thm:query}{\querytheorem}
+
+\begin{proof}
+Take $T(0)=X$ and $T(F)=1$ for nonzero constants.  Otherwise put
+$D=\deg F$ and apply \cref{lem:geometry} to the distinct irreducible
+factors of $F$ over $\Q$.  A factor that is not absolutely irreducible
+has only finitely many rational points: each lies on the intersection
+of distinct conjugate components.  For an absolutely irreducible factor,
+passing to the smooth projective normalisation changes only finitely many
+points.  Thus Faltings' theorem~\cite{Faltings} allows us to discard
+all factors of geometric genus at least two without finding their points.
+Write $\mathcal I$ for the remaining absolutely irreducible factors.
+
+\emph{A finite set on each component.}
+Fix $f\in\mathcal I$ of degree $d$ and geometric genus $g$.
+Let $\nu\colon C\to\overline{V(f)}$ be the normalisation of the projective
+closure.  Start $A_f$ with all rational affine singular points of $f$.
+If $g=0$, this suffices: a smooth rational point lifts to $C(\Q)$,
+in which case $C\simeq\PP^1_{\Q}$ and $Z(f)$ is infinite.
+
+If $g=1$, choose a line $L$ over $\Q$ meeting the projective plane
+curve only at smooth points and transversely. Avoid the pencils through
+singularities and the closure of the family of tangent lines. Their union
+is a proper closed subset of the dual plane, so a search over rational
+lines with the Jacobian criterion succeeds. By B\'ezout, $D_f=\nu^*L$
+is a reduced effective divisor over $\Q$ of degree $d$. Put $J=\Jac(C)$.
+Use the construction in the proof of \cref{prop:genusone}, before any
+rank computation, to form
+\[
+  \phi_{D_f}\colon C\longrightarrow J,\qquad P\longmapsto[dP-D_f],
+  \qquad B_f=\{P\in C(\Q):\phi_{D_f}(P)\in J(\Q)_{\tor}\}.
+\]
+This computation requires neither a point on $C$ nor the rank of $J$:
+compute the rational torsion subgroup and take the rational points in
+its finite inverse image, including the fibre over the identity.
+For instance, take the union of the rational kernels of $[j]$ for
+$1\le j\le16$ and remove duplicates; Mazur's theorem ensures that every
+rational torsion point occurs. No coset representatives are needed here.
+Adjoin to $A_f$ the smooth affine points in $\nu(B_f)$.
+
+If $B_f$ is nonempty, choose $P_0\in B_f$ for the following count only.
+The identification $P\mapsto[P-P_0]$ of $C$ with $J$ carries $B_f$
+onto $J(\Q)_{\tor}$, since
+\[
+  \phi_{D_f}(P)-\phi_{D_f}(P_0)=d[P-P_0]
+\]
+and a point is torsion if and only if its $d$-fold multiple is torsion.
+Hence $\#B_f\le16$ by Mazur's theorem~\cite{Mazur}.  Moreover, if
+$Z(f)$ is finite and has a smooth point, its lift identifies the finite
+set $C(\Q)$ with $J(\Q)$.  Then every point of $C(\Q)$ belongs to $B_f$.
+Thus in both genera $A_f\subseteq Z(f)$, with equality whenever $Z(f)$
+is finite.
+
+\emph{Deleting the fibres.}
+Let $S_f$ be the set of first coordinates of $A_f$.  For every $s\in S_f$
+the polynomial $f(s,Y)$ is nonzero: otherwise $X-s$ divides $f$, whereas
+a vertical line has $A_f=\varnothing$.  Choose an integer $c_f$ avoiding
+the roots of all these polynomials. Among $0,\ldots,d\,\#S_f$ at least
+one works, since each specialisation has at most $d$ roots. Put
+\[
+ H_f(X)=\prod_{s\in S_f}(X-s),\qquad
+ G_f(X,Y)=f\bigl(X,c_f+H_f(X)Y\bigr).
+\]
+For $s\in S_f$ we have $G_f(s,Y)=f(s,c_f)\ne0$.  Away from these fibres
+the substitution is invertible, with inverse second coordinate
+$(Y-c_f)/H_f(X)$.  It therefore gives a bijection
+\[
+ Z(G_f)\ \longrightarrow\ \{(x,y)\in Z(f):x\notin S_f\}.
+\]
+The right side is empty if $Z(f)$ is finite, and infinite otherwise,
+since each deleted fibre is finite.  In particular, the sets $A_f$ already
+list all points on the retained factors if the union of their rational loci is finite.
+
+Clear denominators in $\prod_{f\in\mathcal I}G_f$ to obtain $T(F)$,
+taking the empty product to be $1$.  Its zero set is a finite union of
+sets each either empty or infinite.  It is nonempty exactly when some
+retained factor has infinitely many rational points, equivalently when
+$Z(F)$ is infinite.
+
+\emph{Degree.}
+Write $d_f=\deg f$ and $g_f=g(C)$ for each retained factor.  Every
+geometric singular point of the projective closure contributes at least
+one to the difference between its arithmetic and geometric genera.
+The plane genus formula~\cite{Hartshorne} therefore gives
+\[
+ \#S_f\le \#A_f\le \binom{d_f-1}{2}-g_f+16g_f.
+\]
+The substitution has degree $1+\#S_f$.  Since $g_f\le1$ and
+$\sum_{f\in\mathcal I}d_f\le D$, we obtain
+\[
+ \deg T(F)\le
+ \sum_{f\in\mathcal I} d_f\left(1+\binom{d_f-1}{2}-g_f+16g_f\right)
+ \le D\left(16+\binom{D-1}{2}\right).\qedhere
+\]
+\end{proof}
+
+\begin{ex}
+For the nodal curve in Example~\ref{ex:quartic}, write
+$f=X Y^2-(X+1)^2(X^2+1)$. Its only rational point is singular, so
+$S_f=\{-1\}$. Taking $c_f=1$ gives
+\[
+ G_f=X\bigl(1+(X+1)Y\bigr)^2-(X+1)^2(X^2+1).
+\]
+At $X=-1$ this is $-1$; elsewhere a zero would give a rational point of
+$f=0$ off the node. Thus $Z(G_f)$ is empty. Taking $c_f=0$ instead would
+introduce an entire vertical line of spurious solutions.
+\end{ex}
+
+\begin{cor}\label{cor:oneclass}
+Under either $\amord$ or $\hg$, without $\rk$, one existence query in two variables suffices to
+classify $Z(F)$ and to return its entire list when finite. In the
+nonconstant case the query has the degree bound of Theorem~\ref{thm:query}.
+\end{cor}
+\begin{proof}
+Use the query $T(F)$ constructed above. A positive answer certifies
+infinitude. On a negative answer the sets $A_f$ are the complete lists
+on the retained factors. For the discarded factors use the singular
+locus computation of Lemma~\ref{lem:geometry} in the geometrically
+reducible case and Lemma~\ref{lem:lists} in higher genus. Merge the lists,
+remove repetitions and test emptiness. Constants are decided directly.
+\end{proof}

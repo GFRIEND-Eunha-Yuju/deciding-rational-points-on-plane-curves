@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the preprint if you use this work."
+title: "Deciding rational points on plane curves"
+authors:
+  - family-names: Zhu
+    given-names: Taoyu
+version: "7"
+date-released: 2026-12-20
+url: "https://github.com/GFRIEND-Eunha-Yuju/deciding-rational-points-on-plane-curves"
+preferred-citation:
+  type: unpublished
+  title: "Deciding rational points on plane curves"
+  authors:
+    - family-names: Zhu
+      given-names: Taoyu
+  year: 2026
+  notes: "Research preprint, manuscript v7"
+  url: "https://github.com/GFRIEND-Eunha-Yuju/deciding-rational-points-on-plane-curves"

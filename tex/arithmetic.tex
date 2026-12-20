@@ -1,0 +1,254 @@
+\section{Genus one and the computation of rank}\label{sec:arithmetic}
+
+The rank suffices even when the curve has no specified rational point.
+The reason is that the rank determines the number of cosets to be found,
+whereas equality of two cosets can be tested without knowing the rank.
+For background see \cite[\S4.2]{Poonen}. The proof of
+\cite[Theorem~3.3, steps~(a), (c) and~(d)]{Ganz} passes through
+generators of the Mordell--Weil group. We use the number of classes directly.
+
+\subsection{Finite quotients and unpointed curves}
+
+Let $E/\Q$ be an elliptic curve, $G=E(\Q)$ and $r=\rank G$. For $m\ge2$,
+the Mordell--Weil theorem gives
+\begin{equation}\label{eq:mw-cosets}
+  |G/mG|=m^r|G[m]|.
+\end{equation}
+Indeed, on the finite torsion subgroup the kernel and cokernel of $[m]$
+have the same order. The rational points of $[m]^{-1}(O)$ give $G[m]$.
+More generally, $P,Q\in G$ represent the same class if and only if
+$[m]^{-1}(P-Q)$ has a rational point. These fibres are finite. On each
+of finitely many affine charts, elimination gives a nonzero univariate
+polynomial for each coordinate of a point of the fibre. Factoring over
+$\Q$ and checking the resulting tuples in the original equations gives
+all rational points, with repetitions removed. Thus, given $r$, we can
+enumerate $G$ by increasing projective height, retaining the first point
+of each class until the count in \eqref{eq:mw-cosets} is reached.
+
+\begin{prop}\label{prop:genusone}
+Let $C/\Q$ be a smooth projective geometrically integral curve of genus
+one and let $Z\subset C$ be an explicitly given finite closed subscheme.
+Given $\rank\Jac(C)(\Q)$, one can decide whether $(C\setminus Z)(\Q)$
+is empty, finite nonempty or infinite, and list its points in the finite
+cases. In particular, $\rk$ suffices uniformly for these tasks.
+\end{prop}
+
+\begin{proof}
+Choose a rational hyperplane section $D$ in the given projective embedding,
+transverse to $C$. Such hyperplanes form a nonempty open set in the dual
+projective space. Enumerate rational hyperplanes and test that the
+intersection is zero-dimensional and reduced, using the Jacobian
+criterion on the affine charts.
+Write $D=P_1+\cdots+P_m$ over $\cQ$. Here $m$ is the degree of the
+embedding, read from the Hilbert polynomial; it is at least three by
+Riemann--Roch and very ampleness. In fact the construction works for
+any given reduced effective divisor $D$ over $\Q$ of degree $m\ge2$.
+Its degree is its length, not the number of its rational points. In all
+simultaneous searches we enumerate tuples by total encoding length.
+We shall compute a Weierstrass
+model $E$ of $\Jac(C)$, its action $(T,P)\mapsto P+T$ on $C$, and the map
+\[
+  \phi_D:C\longrightarrow E,\qquad P\longmapsto [mP-D],
+\]
+where brackets denote a divisor class. For the same formula in the
+setting of $n$-coverings, see \cite[p.~1 of the preprint]{FS}.
+Here the divisor $D$ is given, and we construct the action and the map
+without choosing a rational point on $C$.
+
+First enumerate nonsingular Weierstrass equations $E/\Q$ together with
+morphisms $E\times C\to C$ over $\Q$. Represent a morphism by regular
+coordinate formulae on a finite cover by principal opens in standard
+affine charts, each mapping into a specified target chart. Nonvanishing
+of denominators, coverage, the target equations and agreement on overlaps
+are decidable by elimination over $\cQ$. The same holds for the action
+laws and the condition that for every pair $P,Q\in C(\cQ)$ there be a
+unique $T\in E(\cQ)$ with $P+T=Q$, by quantifier elimination for
+algebraically closed fields. Every morphism admits such a finite
+description. The search terminates: the Abel map $P\mapsto[P]$ identifies
+$C$ with its degree-one Picard variety by Riemann--Roch, so translation
+by $\Jac(C)$ supplies an action over $\Q$.
+
+For any accepted action, fix $B\in C(\cQ)$ and write $P=B+u_B(P)$.
+The orbit map is a bijective morphism of smooth projective curves in
+characteristic zero, hence an isomorphism, with inverse $u_B$. It follows
+from the usual identification $E\simeq\operatorname{Pic}^0(E)$ that
+\[
+  \Jac(C)_{\cQ}\longrightarrow E_{\cQ},\qquad
+  \biggl[\sum_i n_i Q_i\biggr]\longmapsto \sum_i n_i u_B(Q_i)
+  \quad\biggl(\sum_i n_i=0\biggr)
+\]
+is an isomorphism. Changing $B$ translates $u_B$ by a constant, so this
+isomorphism is independent of $B$ and descends to $\Q$. In particular
+the accepted curve has exactly the required rank.
+
+To obtain all the $P_i$ at once, enumerate monic irreducible polynomials
+$h\in\Q[t]$ together with $m$ distinct points of $D$ over
+$K=\Q[t]/(h)$. Arithmetic and equality are effective in the power basis.
+Such a tuple exists over a splitting field and is complete by the degree
+of $D$. Take $B=P_1$. The unique solution of $B+T_i=P_i$ is fixed by
+$\operatorname{Gal}(\cQ/K)$, so a search over $E(K)$ finds
+$T_i=u_B(P_i)$. Enumerate morphisms $f:C\to E$ over $\Q$ as above until
+\[
+  f(B)=-\sum_{i=1}^m u_B(P_i),\qquad
+  f(P+T)=f(P)+[m]T
+\]
+hold, the second identity being tested on all geometric points. These
+tests use exact arithmetic in $K$ and quantifier elimination over $\cQ$,
+respectively. The tests force $f(P)=[m]u_B(P)-\sum_i u_B(P_i)$. Replacing $B$ by
+$B+U$ subtracts $[m]U$ from both terms. Since Galois conjugation
+replaces $u_B$ by $u_{\sigma B}$ and permutes the $P_i$, this formula
+defines a morphism over $\Q$ satisfying both tests. It is $\phi_D$
+under the preceding identification and has degree $m^2$, being a
+translate of $[m]\circ u_B$ over $\cQ$. No rational base point is required.
+
+Now compute representatives $R$ for $G/mG$ by \eqref{eq:mw-cosets}.
+If $P\in C(\Q)$ and $\phi_D(P)=a+[m]T$ with $a\in R$ and $T\in G$,
+then $P-T\in\phi_D^{-1}(a)(\Q)$. Consequently
+\[
+  C(\Q)\ne\varnothing\quad\Longleftrightarrow\quad
+  \phi_D^{-1}(a)(\Q)\ne\varnothing\ \text{ for some }a\in R.
+\]
+Test these finite fibres on the complete curve, before deleting $Z$.
+On each chart skip target charts missing $a$, impose the equations of
+$a$, and retain all principal-open and denominator conditions by adjoining
+$zq=1$, where $q$ is the product of the expressions required to be nonzero.
+The extra coordinate is unique. The resulting systems are therefore empty
+or zero-dimensional. Project away $z$ and identify duplicate projective points.
+If all are empty over $\Q$, we are done. Otherwise any point found,
+even one in $Z$, identifies $C(\Q)$ with $G$ by the action. For $r>0$
+infinitely many points remain after deletion. For $r=0$ compute
+$G=G_{\tor}$ by the torsion algorithm of \cite[\S3.3]{Cremona},
+transport its elements to $C$ and discard precisely those lying in $Z$.
+\end{proof}
+
+\subsection{Two sufficient hypotheses for the rank algorithm}
+
+Poonen~\cite[\S4.2]{Poonen} already notes that finiteness of a single
+primary part suffices for descent on an elliptic curve. We use only the
+orders of finite Selmer groups in the first argument and give an
+explicit error bound in the second.
+
+\begin{prop}\label{prop:rank}
+Each of the following hypotheses implies $\rk$:
+\begin{enumerate}
+\item For every elliptic curve $E/\Q$ there exists a prime $p$ for which
+$\Sha(E/\Q)[p^\infty]$ is finite.
+\item For every elliptic curve $E/\Q$ one has
+$\rank E(\Q)=\ord_{s=1}L(E,s)$.
+\end{enumerate}
+In the first case neither the prime nor a bound on the order of the
+primary subgroup need be given.
+\end{prop}
+
+\begin{proof}
+Both algorithms use the same lower bounds. At stage $s\ge1$ let $c_s$
+be the number of distinct classes modulo $2G$ represented by $O$ and
+by points of $E(\Q)$ whose primitive integral projective coordinates
+have absolute value at most $s$. This is a finite computation by the
+fibre test above. Put
+\[
+  j_s=\max\bigl(\{0\}\cup\{j\in\Z_{\ge0}:2^j|G[2]|\le c_s\}\bigr).
+\]
+By \eqref{eq:mw-cosets}, $j_s\le r$, and $j_s=r$ for all sufficiently
+large $s$, since a full set of representatives has bounded height.
+
+\medskip\noindent\emph{One finite primary subgroup.}
+For each positive integer $n\ge2$ the Kummer sequence gives
+\[
+  0\longrightarrow G/nG\longrightarrow\Sel_n(E/\Q)
+  \longrightarrow\Sha(E/\Q)[n]\longrightarrow0,
+\]
+and the Selmer group is finite and computable for every $n\ge2$;
+see \cite[\S8, (3), and \S9, Theorem~2]{PoonenMW}. Here we need the
+actual Selmer group, defined by the local Kummer conditions, not merely
+a finite group containing it. For an algorithm given the class and unit
+groups of the relevant number fields, see \cite[Theorem~2.2]{CFOSS}.
+Thus
+\[
+  S_{p,k}=\frac{|\Sel_{p^k}(E/\Q)|}{|G[p^k]|}
+         =p^{kr}|\Sha(E/\Q)[p^k]|.
+\]
+At stage $s$ test all primes $p\le s$ and $1\le k\le s$. Return $j_s$
+if any $S_{p,k}<p^{k(j_s+1)}$. Indeed, $r\ge j_s+1$ would contradict
+this strict inequality. For a prime as in (1), choose $k$ with
+$p^k>|\Sha(E/\Q)[p^\infty]|$. This pair passes as soon as it is tested
+with $j_s=r$. The prime need bear no relation to the degree of $D$ in
+\cref{prop:genusone}.
+
+\medskip\noindent\emph{The rank equality.}
+Let $N$ be the conductor, $c=2\pi/\sqrt N$ and
+$\Lambda(z)=c^{-z}\Gamma(z)L(E,z)$. The extra factor is holomorphic
+and nonzero at $1$, so completion preserves the order there. At
+stage $s$ enclose
+$\Lambda^{(j_s)}(1)$ in a rational interval of radius at most $2^{-s}$.
+If the interval contains zero, advance to the next stage. Otherwise
+return $j_s$. In this case (2) gives
+\[
+  r=\ord_{z=1}\Lambda(z)\le j_s\le r.
+\]
+Eventually $j_s=r$ and $2^{1-s}<|\Lambda^{(r)}(1)|$. The interval then
+has diameter smaller than the absolute value of the number it contains,
+so it excludes zero. No test for vanishing is required.
+
+We justify the interval computation. By modularity
+\cite[Theorem~A and Introduction, condition~(2)]{BCDT}, take the
+normalised weight-two newform $f$ on $\Gamma_0(N)$ with $L(f,z)=L(E,z)$.
+Put $F(t)=f(it/\sqrt N)=\sum_{n\ge1}a_ne^{-cnt}$. After scaling to an
+integral Weierstrass equation, Tate's algorithm gives a minimal integral
+model and $N$. For every prime $p$ put
+$a_p=p+1-\#\widetilde E_p(\mathbf{F}_p)$, counting the entire reduced
+plane cubic of this model, including the singular point if present.
+By the Euler product, $a_1=1$, the coefficients are multiplicative, and
+for $v\ge2$ we have
+\[
+ a_{p^v}=a_pa_{p^{v-1}}-b_pa_{p^{v-2}},\qquad
+ b_p=\begin{cases}p & p\nmid N,\\ 0 & p\mid N;\end{cases}
+\]
+see \cite[\S\S3.2, 3.9 and (2.8.3)]{Cremona}.
+There are at most two points over each affine $x$ and one at infinity,
+so $|a_p|\le p$. Induction gives $|a_{p^v}|\le p^{2v}$ since
+$p^{-1}+p^{-3}\le1$, whence $|a_n|\le n^2$.
+Write $f(-1/(Nz))=\varepsilon_N Nz^2 f(z)$ with $\varepsilon_N=\pm1$.
+Putting $z=it/\sqrt N$ gives $F(1/t)=wt^2F(t)$, where
+$w=-\varepsilon_N$ is the sign of the functional equation
+\cite[(2.8.5)--(2.8.6)]{Cremona}.
+Splitting the Mellin integral at $1$ and substituting
+$t\mapsto1/t$ in the lower part gives the first formula below,
+initially for $\Re z>3$. Exponential decay on $[1,\infty)$ permits
+continuation and differentiation under the integral on every compact
+set of $z$, giving the second:
+\begin{align*}
+  \Lambda(z)&=\int_1^\infty F(t)\bigl(t^{z-1}+wt^{1-z}\bigr)\,dt,\\
+  \Lambda^{(j)}(1)&=(1+(-1)^j w)\int_1^\infty F(t)(\log t)^j\,dt;
+\end{align*}
+compare \cite[\S2.13, pp.~42--43]{Cremona}.
+
+For completeness, set $h=\lceil\sqrt N\rceil$ and $q=h/(h+1)$.
+Since $x=e^{-ch}<1/100$ and $a_1=1$, we have $F(h)>0$:
+$\sum_{n\ge2}n^2x^n\le x\sum_{v\ge1}(4x)^v<x$.
+Thus $w$ is the sign of $F(1/h)$. This nonzero value can be enclosed
+to arbitrary precision, since $e^{-c/h}\le h^2/(h^2+1)$ and the tail
+of $\sum n^2 u^n$ is computable for rational $0<u<1$. Refine until
+the enclosure excludes zero.
+
+Let $A_{j,K}$ denote the last derivative integral, including its prefactor,
+restricted to $n\le K$ and $1\le t\le K$ for an integer $K\ge2$.
+On the omitted region $nt\ge K$ and $2nt\ge n+t$, so
+$cnt\ge4nt/h\ge(2K+n+t)/h$. Since $e^{-1/h}\le q$ and $(\log t)^j\le t^j$,
+\[
+  |\Lambda^{(j)}(1)-A_{j,K}|
+  \le 2q^{2K}\sum_{n\ge1}n^2q^n\int_0^\infty t^j e^{-t/h}\,dt
+  =2q^{2K}\frac{q(1+q)}{(1-q)^3}\,j!\,h^{j+1}.
+\]
+Choose $K$ so that this bound is at most $2^{-s-1}$. The derivative
+of the truncated integrand on $[1,K]$ is bounded in absolute value by
+$M=2K^j\sum_{n\le K}n^2(7n+j)$, since $c<7$. For $j=0$
+the logarithmic factor is identically one, including at $t=1$, and
+its derivative is zero. A left rectangle rule
+of mesh $\delta$ has error at most $M(K-1)\delta/2$. Use enough equal
+subintervals to make this at most $2^{-s-2}$. Enclose each integrand
+value at a left endpoint to radius $2^{-s-2}/(K-1)$ by rational interval
+arithmetic for $\pi$, square roots, exponentials and logarithms. After
+weighting and summing, the evaluation error is at most $2^{-s-2}$.
+Adding the quadrature and truncation errors gives radius at most $2^{-s}$.
+\end{proof}

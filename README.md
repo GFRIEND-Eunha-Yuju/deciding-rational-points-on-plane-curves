@@ -1,12 +1,16 @@
-# Hilbert's Tenth Problem in Two Variables over the Rationals
+# Hilbert’s Tenth Problem (1900)
+
+**Question.** Hilbert asked for an algorithm to decide whether a polynomial equation with integer coefficients has an integer solution. What if we allow **rational** solutions but use only two variables? Searching for a pair can find one, but how do we know when to stop if none exists?
+
+**This work.** The preprint gives a **conditional** algorithm for deciding whether $F(x,y)=0$ has a rational solution. It also shows, **without those assumptions**, how to decide whether there are infinitely many solutions by asking a single existence question about another equation.
 
 **Taoyu Zhu** · Research preprint · 20 December 2026 · Manuscript v7.1
 
-[Read the paper (PDF, 17 pages)](Deciding-rational-points-on-plane-curves.pdf) · [LaTeX sources](tex/main.tex) · [References and acknowledgements](tex/references.tex)
+[Hilbert's Tenth Problem in Two Variables over the Rationals (PDF, 17 pages)](Deciding-rational-points-on-plane-curves.pdf) · [LaTeX sources](tex/main.tex) · [References and acknowledgements](tex/references.tex)
 
 ## What is proved in the manuscript?
 
-Given an integer polynomial $F(X,Y)$, can one decide whether $F(x,y)=0$ for some rational pair? Theorem 1.1 gives a **conditional** algorithm. It distinguishes empty, finite nonempty and infinite sets of affine rational points and lists every point, without repetitions, in the finite cases. It accounts for affine singular points even when they have no rational lift to the normalisation.
+The **conditional** algorithm in Theorem 1.1 distinguishes empty, finite nonempty and infinite sets of affine rational points and lists every point, without repetitions, in the finite cases. It accounts for affine singular points even when they have no rational lift to the normalisation.
 
 The required inputs are an algorithm for elliptic curve ranks over the rationals **and** a uniform algorithm listing rational points on smooth projective curves of genus at least two. The explicit affine height bound (H) in the paper suffices in place of the latter algorithm.
 

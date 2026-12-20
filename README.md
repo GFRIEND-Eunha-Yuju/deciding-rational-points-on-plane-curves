@@ -1,4 +1,4 @@
-# Hilbert’s Tenth Problem (1900)
+# Hilbert’s Tenth Problem in Two Variables over the Rationals
 
 **Question.** Hilbert asked for an algorithm to decide whether a polynomial equation with integer coefficients has an integer solution. What if we allow **rational** solutions but use only two variables? Searching for a pair can find one, but how do we know when to stop if none exists?
 

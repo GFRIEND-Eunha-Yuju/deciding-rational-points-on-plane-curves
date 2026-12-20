@@ -4,7 +4,7 @@ title: "Hilbert's Tenth Problem in Two Variables over the Rationals"
 authors:
   - family-names: Zhu
     given-names: Taoyu
-version: "7.1"
+version: "7.2"
 date-released: 2026-12-20
 url: "https://github.com/GFRIEND-Eunha-Yuju/deciding-rational-points-on-plane-curves"
 preferred-citation:
@@ -14,5 +14,5 @@ preferred-citation:
     - family-names: Zhu
       given-names: Taoyu
   year: 2026
-  notes: "Research preprint, manuscript v7.1"
+  notes: "Research preprint, manuscript v7.2"
   url: "https://github.com/GFRIEND-Eunha-Yuju/deciding-rational-points-on-plane-curves"

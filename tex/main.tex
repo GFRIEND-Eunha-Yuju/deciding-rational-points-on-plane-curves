@@ -23,7 +23,7 @@
 \newcommand{\amord}{\mathrm{(M)}}\newcommand{\hg}{\mathrm{(H)}}\newcommand{\rk}{\mathrm{(R)}}
 \DeclareMathOperator{\Jac}{Jac}\DeclareMathOperator{\Sel}{Sel}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\ord}{ord}
 \DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\Infq}{Inf_2}\DeclareMathOperator{\Sol}{Sol_2}
-\newcommand{\maintheorem}{Assume the rank algorithm $\rk$ and either Algorithmic Mordell $\amord$ or the explicit height bound $\hg$. There is a single algorithm that classifies $Z(F)$ for every $F\in\Z[X,Y]$ and returns its complete list of points whenever it is finite. In particular, $\mathrm{H10}(\Q,2)$ is decidable.}
+\newcommand{\maintheorem}{Assume the rank algorithm $\rk$ and either Algorithmic Mordell $\amord$ or the explicit height bound $\hg$. There is a single algorithm that classifies $Z(F)$ for every $F\in\Z[X,Y]$ and returns its complete list of points whenever it is finite. Under these hypotheses, $\mathrm{H10}(\Q,2)$ is decidable.}
 \newcommand{\querytheorem}{Unconditionally, one can compute $T(F)\in\Z[X,Y]$ such that
 \[\Infq(F)\quad\Longleftrightarrow\quad\Sol(T(F))\quad\Longleftrightarrow\quad\Infq(T(F)).\]
 For nonconstant $F$ of total degree $D$, one can take $\deg T(F)\le D\bigl(16+\binom{D-1}{2}\bigr)$.}
@@ -31,7 +31,7 @@ For nonconstant $F$ of total degree $D$, one can take $\deg T(F)\le D\bigl(16+\b
 \[\Infq(F)\quad\Longleftrightarrow\quad\Sol(L(F))\quad\Longleftrightarrow\quad\Infq(L(F)).\]
 For nonconstant $F$ one can take $3\deg L(F)\le16\deg F$.}
 \newcommand{\restate}[2]{\par\medskip\noindent\textbf{Theorem~\ref{#1}.} {\itshape #2}\par\medskip}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Taoyu Zhu}\fancyhead[R]{\small\itshape Hilbert's Tenth Problem in Two Variables over the Rationals}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Taoyu Zhu}\fancyhead[R]{\small\itshape H10($\Q$,2): Conditional Results}\fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setcounter{tocdepth}{1}\setlength{\emergencystretch}{1.7em}
 \allowdisplaybreaks[2]\raggedbottom
@@ -40,12 +40,12 @@ For nonconstant $F$ one can take $3\deg L(F)\le16\deg F$.}
 \begin{document}
 \maketitle\vspace{-12pt}
 \begin{abstract}
-Can we decide whether an integer polynomial in two variables vanishes at a rational pair? Assuming Algorithmic Mordell and the Birch--Swinnerton-Dyer rank equality over $\Q$, we distinguish empty, finite nonempty and infinite zero sets and list all points in the finite cases. An explicit affine height bound gives an alternative to listing points on smooth projective curves. Unconditionally, we reduce infinitude to a single existence question in two variables. Deleting vertical fibres gives an elementary construction, while changing the plane model bounds the output degree by $16/3$ times the input degree for nonconstant equations.
+We study $\mathrm{H10}(\Q,2)$: given $F\in\Z[X,Y]$, decide whether $F(x,y)=0$ has a rational solution. Under a uniform algorithm for elliptic-curve ranks over $\Q$ and either a uniform algorithm listing the rational points on smooth projective curves of genus at least two or the explicit affine height-bound hypothesis stated here, we give an algorithm that classifies the affine rational zero set as empty, finite nonempty, or infinite and lists every point in the finite cases. The BSD rank equality in the cited preprint is a sufficient input for the rank algorithm; no finiteness of the Tate--Shafarevich group is inferred from that equality. Unconditionally, we give two reductions from infinitude to a single rational-point existence query in two variables; the reductions do not answer that query and therefore do not establish unconditional decidability. Selected local correctness results are formalized in Lean, but the end-to-end conditional decision theorem and the construction of all required data from an arbitrary input polynomial are not formalized.
 \end{abstract}
 \section*{AI Disclosure}
 The author proposed the conditional decision problem and its division by genus.
 OpenAI's ChatGPT and collaborating Codex agents developed the arguments, checked sources, drafted the text and assisted with the Lean proofs.
-The Lean development verifies parts of the argument, not the full decision algorithm.
+The Lean development verifies selected local lemmas and correctness results for supplied preparation data. It does not formalize the end-to-end conditional decision theorem or construct all required data from an arbitrary input polynomial.
 \tableofcontents
 \input{introduction}
 \input{geometry}

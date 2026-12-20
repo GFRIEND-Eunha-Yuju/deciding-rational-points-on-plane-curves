@@ -4,9 +4,9 @@
 
 **This work.** The preprint gives a **conditional** algorithm for deciding whether $F(x,y)=0$ has a rational solution. It also shows, **without those assumptions**, how to decide whether there are infinitely many solutions by asking a single existence question about another equation.
 
-**Taoyu Zhu** · Research preprint · 20 December 2026 · Manuscript v7.1
+**Taoyu Zhu** · Research preprint · 20 December 2026 · Manuscript v7.2
 
-[Hilbert's Tenth Problem in Two Variables over the Rationals (PDF, 17 pages)](Deciding-rational-points-on-plane-curves.pdf) · [LaTeX sources](tex/main.tex) · [References and acknowledgements](tex/references.tex)
+[Hilbert's Tenth Problem in Two Variables over the Rationals (PDF, 18 pages)](Deciding-rational-points-on-plane-curves.pdf) · [LaTeX sources](tex/main.tex) · [References and acknowledgements](tex/references.tex)
 
 ## What is proved in the manuscript?
 
@@ -21,7 +21,7 @@ Separately, Theorems 1.2 and 1.3 reduce infinitude to **one existence query** wi
 
 ## Status
 
-This is a preprint, not a claim of unconditional decidability or priority. The scope is two variables over the rationals. The paper discloses AI assistance on the first page. Its final section before the acknowledgements describes the partial Lean development. **The full theorem has not been verified end to end in Lean.** This initial deposit contains the reviewed manuscript and its sources, not a certified decision program.
+This is a preprint, not a claim of unconditional decidability or priority. The scope is two variables over the rationals. The paper discloses AI assistance on the first page. Its final section before the acknowledgements describes the partial Lean development. **The full theorem has not been verified end to end in Lean.** This GitHub repository contains the reviewed manuscript and its sources, not a certified decision program. No Zenodo deposit has been made.
 
 ## Reproduce the manuscript
 

@@ -1,6 +1,6 @@
-# Deciding rational points on plane curves
+# Hilbert's Tenth Problem in Two Variables over the Rationals
 
-**Taoyu Zhu** · Research preprint · 20 December 2026 · Manuscript v7
+**Taoyu Zhu** · Research preprint · 20 December 2026 · Manuscript v7.1
 
 [Read the paper (PDF, 17 pages)](Deciding-rational-points-on-plane-curves.pdf) · [LaTeX sources](tex/main.tex) · [References and acknowledgements](tex/references.tex)
 
